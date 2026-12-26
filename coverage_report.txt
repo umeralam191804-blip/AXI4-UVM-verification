@@ -1,0 +1,131 @@
+==============================================================================
+                AXI4 SLAVE  -  UVM FUNCTIONAL COVERAGE REPORT
+==============================================================================
+  Test              : axi_test
+  Simulator         : Questa Sim-64 vsim 2024.1 Simulator 2024.02 Feb  1 2024
+  Simulated time    : 39615 ns
+  Report made       : 26 Dec 2026  21:02
+
+  TEST RESULT       : PASSED
+  BINS HIT          : 61 of 62
+  COVERAGE cg_axi   : 94.44%
+  COVERAGE cg_strb  : 100.00%
+
+------------------------------------------------------------------------------
+  1. SCOREBOARD AND UVM MESSAGES
+------------------------------------------------------------------------------
+  AXI_READ transactions               200
+  AXI_WRITE transactions              200
+  Read bytes matched                 3371
+  Read bytes mismatched                 0
+  UVM_WARNING                           0
+  UVM_ERROR                             0
+  UVM_FATAL                             0
+
+------------------------------------------------------------------------------
+  2. COVERAGE SUMMARY
+------------------------------------------------------------------------------
+  Name             Type             Bins                         Coverage  
+  cp_op            Coverpoint        2/2  [####################]  100.00%  OK
+  cp_id            Coverpoint      16/16  [####################]  100.00%  OK
+  cp_addr          Coverpoint        3/3  [####################]  100.00%  OK
+  cp_len           Coverpoint        4/4  [####################]  100.00%  OK
+  cp_size          Coverpoint        3/3  [####################]  100.00%  OK
+  cp_burst         Coverpoint        3/3  [####################]  100.00%  OK
+  cp_resp          Coverpoint        1/2  [##########..........]   50.00%  GAP
+  x_burst_size     Cross             9/9  [####################]  100.00%  OK
+  x_op_burst_len   Cross           18/18  [####################]  100.00%  OK
+  cp_strb          Coverpoint        2/2  [####################]  100.00%  OK
+
+------------------------------------------------------------------------------
+  3. EVERY BIN
+------------------------------------------------------------------------------
+
+  cp_op  (100.00%)
+      AXI_READ                                200 hits   covered
+      AXI_WRITE                               200 hits   covered
+
+  cp_id  (100.00%)
+      id[0]                                    21 hits   covered
+      id[1]                                    26 hits   covered
+      id[2]                                    23 hits   covered
+      id[3]                                    35 hits   covered
+      id[4]                                    31 hits   covered
+      id[5]                                    19 hits   covered
+      id[6]                                    30 hits   covered
+      id[7]                                    19 hits   covered
+      id[8]                                    27 hits   covered
+      id[9]                                    30 hits   covered
+      id[10]                                   29 hits   covered
+      id[11]                                   21 hits   covered
+      id[12]                                   29 hits   covered
+      id[13]                                   19 hits   covered
+      id[14]                                   21 hits   covered
+      id[15]                                   20 hits   covered
+
+  cp_addr  (100.00%)
+      low                                     108 hits   covered
+      mid                                     188 hits   covered
+      high                                    104 hits   covered
+
+  cp_len  (100.00%)
+      one                                      22 hits   covered
+      short_b                                 146 hits   covered
+      med_b                                   218 hits   covered
+      long_b                                   14 hits   covered
+
+  cp_size  (100.00%)
+      b1                                      144 hits   covered
+      b2                                      146 hits   covered
+      b4                                      110 hits   covered
+
+  cp_burst  (100.00%)
+      fixed                                   158 hits   covered
+      incr                                    130 hits   covered
+      wrap                                    112 hits   covered
+
+  cp_resp  (50.00%)
+      okay                                    400 hits   covered
+      slverr                                    0 hits   NOT HIT  <--
+
+  x_burst_size  (100.00%)
+      <wrap,b4>                                28 hits   covered
+      <incr,b4>                                48 hits   covered
+      <fixed,b4>                               34 hits   covered
+      <wrap,b2>                                44 hits   covered
+      <incr,b2>                                34 hits   covered
+      <fixed,b2>                               68 hits   covered
+      <wrap,b1>                                40 hits   covered
+      <incr,b1>                                48 hits   covered
+      <fixed,b1>                               56 hits   covered
+
+  x_op_burst_len  (100.00%)
+      <AXI_WRITE,wrap,med_b>                   24 hits   covered
+      <AXI_READ,wrap,med_b>                    24 hits   covered
+      <AXI_WRITE,wrap,short_b>                 32 hits   covered
+      <AXI_READ,wrap,short_b>                  32 hits   covered
+      <AXI_WRITE,incr,long_b>                   7 hits   covered
+      <AXI_WRITE,incr,short_b>                 23 hits   covered
+      <AXI_WRITE,incr,med_b>                   30 hits   covered
+      <AXI_WRITE,incr,one>                      5 hits   covered
+      <AXI_READ,incr,long_b>                    7 hits   covered
+      <AXI_READ,incr,short_b>                  23 hits   covered
+      <AXI_READ,incr,med_b>                    30 hits   covered
+      <AXI_READ,incr,one>                       5 hits   covered
+      <AXI_WRITE,fixed,med_b>                  55 hits   covered
+      <AXI_READ,fixed,med_b>                   55 hits   covered
+      <AXI_WRITE,fixed,short_b>                18 hits   covered
+      <AXI_WRITE,fixed,one>                     6 hits   covered
+      <AXI_READ,fixed,short_b>                 18 hits   covered
+      <AXI_READ,fixed,one>                      6 hits   covered
+
+  cp_strb  (100.00%)
+      full                                    391 hits   covered
+      partial                                1126 hits   covered
+
+------------------------------------------------------------------------------
+  4. COVERAGE GAPS
+------------------------------------------------------------------------------
+  1. cp_resp : bin 'slverr' was not hit
+
+==============================================================================
